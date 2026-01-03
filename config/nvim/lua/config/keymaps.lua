@@ -18,14 +18,20 @@ local env_config = env_status and env.config or {}
 -- 2. GENERAL KEYMAPS
 -- ==========================================================================
 
+-- <F5> разные вариации нумераций строк, можно переключаться на ходу
+map("n", "<F5>", ':exec &nu==&rnu? "se nu!" : "se rnu!"<CR>', default_opts)
+
+-- Выходим в нормальный режим через <jk>, чтобы не тянуться
+map({ "i", "x", "t", "v" }, "jk", "<Esc>", { noremap = true })
+
 -- Bad Habits (Disable Arrow Keys)
 -- --------------------------------------------------------------------------
-if env_config.bad_habbits then
-	map({ "n", "i", "x", "v" }, "<Up>", "<Nop>", opts)
-	map({ "n", "i", "x", "v" }, "<Down>", "<Nop>", opts)
-	map({ "n", "i", "x", "v" }, "<Left>", "<Nop>", opts)
-	map({ "n", "i", "x", "v" }, "<Right>", "<Nop>", opts)
-end
+-- if env_config.bad_habbits then
+-- 	map({ "n", "i", "x", "v" }, "<Up>", "<Nop>", opts)
+-- 	map({ "n", "i", "x", "v" }, "<Down>", "<Nop>", opts)
+-- 	map({ "n", "i", "x", "v" }, "<Left>", "<Nop>", opts)
+-- 	map({ "n", "i", "x", "v" }, "<Right>", "<Nop>", opts)
+-- end
 
 -- Insert Mode Navigation
 -- --------------------------------------------------------------------------
